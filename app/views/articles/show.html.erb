@@ -8,3 +8,26 @@
 
   <%= button_to "Destroy this article", @article, method: :delete %>
 </div>
+
+<h3>Comments</h3>
+
+<% @article.comments.each do |comment| %>
+  <div class="comment">
+    <strong><%= comment.author.presence || "Anonymous" %></strong>
+    <p><%= comment.body %></p>
+    <%= link_to "Delete", article_comment_path(@article, comment), method: :delete, data: { confirm: "Are you sure?" } %>
+  </div>
+<% end %>
+
+<h3>Leave a Comment</h3>
+<%= form_with model: [@article, Comment.new] do |f| %>
+  <div>
+    <%= f.label :author, "Your Name" %>
+    <%= f.text_field :author %>
+  </div>
+  <div>
+    <%= f.label :body, "Comment" %>
+    <%= f.text_area :body %>
+  </div>
+  <%= f.submit "Post Comment" %>
+<% end %>

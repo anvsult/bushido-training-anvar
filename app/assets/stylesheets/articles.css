@@ -1,0 +1,28 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+}
+
+.article-card {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+.article-card.premium {
+  background-color: gold;
+}
+
+.premium-badge {
+  font-size: 0.75rem;
+  color: #7a5c00;
+  font-weight: bold;
+  margin-left: 0.5rem;
+}
+
+.comment {
+  border-top: 1px solid #eee;
+  padding: 0.5rem 0;
+}

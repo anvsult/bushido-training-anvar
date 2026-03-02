@@ -1,0 +1,43 @@
+<p style="color: green"><%= notice %></p>
+
+<h1><%= @article.title %></h1>
+<div id="article-body"><%= @article.body %></div>
+
+<p id="word-count"></p>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const body = document.getElementById("article-body").innerText;
+    const count = body.trim().split(/\s+/).filter(Boolean).length;
+    document.getElementById("word-count").textContent = "Word count: " + count;
+  });
+</script>
+
+<div>
+  <%= link_to "Edit this article", edit_article_path(@article) %> |
+  <%= link_to "Back to articles", articles_path %>
+  <%= button_to "Destroy this article", @article, method: :delete %>
+</div>
+
+<h3>Comments</h3>
+
+<% @article.comments.each do |comment| %>
+  <div class="comment">
+    <strong><%= comment.author.presence || "Anonymous" %></strong>
+    <p><%= comment.body %></p>
+    <%= link_to "Delete", article_comment_path(@article, comment), method: :delete, data: { confirm: "Are you sure?" } %>
+  </div>
+<% end %>
+
+<h3>Leave a Comment</h3>
+<%= form_with model: [@article, Comment.new] do |f| %>
+  <div>
+    <%= f.label :author, "Your Name" %>
+    <%= f.text_field :author %>
+  </div>
+  <div>
+    <%= f.label :body, "Comment" %>
+    <%= f.text_area :body %>
+  </div>
+  <%= f.submit "Post Comment" %>
+<% end %>
